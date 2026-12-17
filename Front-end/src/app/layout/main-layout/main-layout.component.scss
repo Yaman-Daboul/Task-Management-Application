@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.shell {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+.shell__content {
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--color-surface-alt);
+  transition: background-color var(--transition);
+}
+
+.shell__backdrop {
+  position: fixed;
+  inset: var(--navbar-height) 0 0 0;
+  z-index: 45;
+  background: var(--color-backdrop);
+}
+
+@media (max-width: 900px) {
+  .shell__content {
+    padding: 1rem;
+  }
+}

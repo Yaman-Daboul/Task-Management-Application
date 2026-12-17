@@ -1,0 +1,60 @@
+<aside
+  class="sidebar"
+  [class.sidebar--collapsed]="layout.collapsed()"
+  [class.sidebar--open]="layout.mobileOpen()"
+  aria-label="القائمة الجانبية"
+>
+  <nav>
+    <ul class="nav-list">
+      @for (item of navItems; track item.label) {
+        <li>
+          @if (item.children?.length) {
+            <button
+              type="button"
+              class="nav-link nav-link--group"
+              (click)="toggleGroup(item.label)"
+              [attr.aria-expanded]="isGroupOpen(item.label)"
+              [attr.title]="item.label"
+            >
+              <app-icon [name]="item.icon" />
+              <span class="nav-label">{{ item.label }}</span>
+              <app-icon
+                name="chevron-down"
+                class="nav-chevron"
+                [class.nav-chevron--open]="isGroupOpen(item.label)"
+              />
+            </button>
+
+            @if (isGroupOpen(item.label)) {
+              <ul class="nav-sublist">
+                @for (child of item.children; track child.route) {
+                  <li>
+                    <a
+                      class="nav-link nav-link--child"
+                      [routerLink]="child.route"
+                      routerLinkActive="nav-link--active"
+                      (click)="onNavigate()"
+                    >
+                      <span class="nav-label">{{ child.label }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          } @else {
+            <a
+              class="nav-link"
+              [routerLink]="item.route"
+              routerLinkActive="nav-link--active"
+              (click)="onNavigate()"
+              [attr.title]="item.label"
+            >
+              <app-icon [name]="item.icon" />
+              <span class="nav-label">{{ item.label }}</span>
+            </a>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+</aside>

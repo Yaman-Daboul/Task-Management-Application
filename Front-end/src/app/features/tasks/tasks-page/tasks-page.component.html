@@ -1,0 +1,139 @@
+<section>
+  <header class="page-header">
+    <div>
+      <h1>المهام</h1>
+      <p class="page-subtitle">أدر مهامك، ابحث فيها، ورتّبها حسب الأولوية.</p>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="openCreateDialog()">
+      <app-icon name="plus" />
+      مهمة جديدة
+    </button>
+  </header>
+
+  @if (!loading() && !loadError()) {
+    <div class="stats" aria-label="ملخص المهام">
+      <div class="stat">
+        <span class="stat__value">{{ counts().total }}</span>
+        <span class="stat__label">الكل</span>
+      </div>
+      <div class="stat" data-priority="high">
+        <span class="stat__value">{{ counts().high }}</span>
+        <span class="stat__label">عالية</span>
+      </div>
+      <div class="stat" data-priority="medium">
+        <span class="stat__value">{{ counts().medium }}</span>
+        <span class="stat__label">متوسطة</span>
+      </div>
+      <div class="stat" data-priority="low">
+        <span class="stat__value">{{ counts().low }}</span>
+        <span class="stat__label">منخفضة</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar__search">
+        <app-icon name="search" />
+        <input
+          #searchBox
+          type="search"
+          class="form-control"
+          placeholder="ابحث في العنوان أو الوصف..."
+          aria-label="بحث في المهام"
+          [value]="searchTerm()"
+          (input)="onSearch(searchBox.value)"
+        />
+      </div>
+
+      <select
+        #prioritySelect
+        class="form-control toolbar__select"
+        aria-label="تصفية حسب الأولوية"
+        [value]="priorityFilter()"
+        (change)="onPriorityFilterChange(prioritySelect.value)"
+      >
+        <option value="all">كل الأولويات</option>
+        @for (option of priorityOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+
+      <select
+        #sortSelect
+        class="form-control toolbar__select"
+        aria-label="ترتيب المهام"
+        [value]="sortBy()"
+        (change)="onSortChange(sortSelect.value)"
+      >
+        @for (option of sortOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+
+      @if (hasActiveFilters()) {
+        <button type="button" class="btn" (click)="resetFilters()">مسح التصفية</button>
+      }
+    </div>
+  }
+
+  @if (actionError(); as message) {
+    <div class="alert alert--error" role="alert">{{ message }}</div>
+  }
+
+  @if (loading()) {
+    <div class="state card" role="status">جارٍ تحميل المهام...</div>
+  } @else if (loadError(); as message) {
+    <div class="state card">
+      <p class="state__error">{{ message }}</p>
+      <button type="button" class="btn" (click)="loadTasks()">إعادة المحاولة</button>
+    </div>
+  } @else if (tasks().length === 0) {
+    <div class="state card">
+      <h2>لا توجد مهام بعد</h2>
+      <p>ابدأ بإضافة أول مهمة لك.</p>
+      <button type="button" class="btn btn--primary" (click)="openCreateDialog()">
+        <app-icon name="plus" />
+        إضافة مهمة
+      </button>
+    </div>
+  } @else if (visibleTasks().length === 0) {
+    <div class="state card">
+      <h2>لا توجد نتائج مطابقة</h2>
+      <p>جرّب تغيير كلمة البحث أو الأولوية.</p>
+      <button type="button" class="btn" (click)="resetFilters()">مسح التصفية</button>
+    </div>
+  } @else {
+    <ul class="task-grid">
+      @for (task of visibleTasks(); track task.id) {
+        <li>
+          <app-task-card
+            [task]="task"
+            [isFavorite]="favoriteIds().has(task.id)"
+            (favoriteToggled)="toggleFavorite($event)"
+            (categoriesRequested)="openCategoriesDialog($event)"
+            (edit)="openEditDialog($event)"
+            (remove)="askToDelete($event)"
+          />
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+@if (formOpen()) {
+  <app-task-form-dialog [task]="editingTask()" (saved)="onTaskSaved($event)" (closed)="closeFormDialog()" />
+}
+
+@if (taskForCategories(); as task) {
+  <app-task-categories-dialog [task]="task" (closed)="closeCategoriesDialog()" />
+}
+
+@if (taskToDelete(); as task) {
+  <app-confirm-dialog
+    title="حذف المهمة"
+    [message]="'هل أنت متأكد من حذف المهمة «' + task.title + '»؟ لا يمكن التراجع عن هذا الإجراء.'"
+    confirmLabel="حذف"
+    [busy]="deleting()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+}

@@ -1,0 +1,145 @@
+<section>
+  <header class="page-header">
+    <div>
+      <h1>الملف الشخصي</h1>
+      <p class="page-subtitle">بياناتك الشخصية ومعلومات التواصل.</p>
+    </div>
+    @if (!loading() && !loadError() && !isCreating() && !editing()) {
+      <button type="button" class="btn" (click)="startEditing()">
+        <app-icon name="edit" />
+        تعديل الملف
+      </button>
+    }
+  </header>
+
+  @if (successMessage(); as message) {
+    <div class="alert alert--success" role="status">{{ message }}</div>
+  }
+
+  @if (loading()) {
+    <div class="state card" role="status">جارٍ تحميل الملف الشخصي...</div>
+  } @else if (loadError(); as message) {
+    <div class="state card">
+      <p class="state__error">{{ message }}</p>
+      <button type="button" class="btn" (click)="loadProfile()">إعادة المحاولة</button>
+    </div>
+  } @else if (showForm()) {
+    <form class="card profile-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2 class="profile-form__title">{{ isCreating() ? 'أكمل ملفك الشخصي' : 'تعديل الملف الشخصي' }}</h2>
+      @if (isCreating()) {
+        <p class="profile-form__hint">لم تُنشئ ملفاً شخصياً بعد. أدخل بياناتك وارفع صورة لإنشائه.</p>
+      }
+
+      @if (formError(); as message) {
+        <div class="alert alert--error" role="alert">{{ message }}</div>
+      }
+
+      <div class="form-field">
+        <label for="profile-phone">رقم الهاتف</label>
+        <input
+          id="profile-phone"
+          type="tel"
+          class="form-control"
+          formControlName="phone"
+          autocomplete="tel"
+          dir="ltr"
+          [attr.maxlength]="phoneMaxLength"
+        />
+        @if (fieldError('phone'); as error) {
+          <small class="form-error">{{ error }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="profile-address">العنوان (اختياري)</label>
+        <input
+          id="profile-address"
+          type="text"
+          class="form-control"
+          formControlName="address"
+          autocomplete="street-address"
+          [attr.maxlength]="addressMaxLength"
+        />
+        @if (fieldError('address'); as error) {
+          <small class="form-error">{{ error }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="profile-dob">تاريخ الميلاد (اختياري)</label>
+        <input id="profile-dob" type="date" class="form-control" formControlName="date_of_birth" dir="ltr" />
+        @if (fieldError('date_of_birth'); as error) {
+          <small class="form-error">{{ error }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="profile-bio">نبذة عنك (اختياري)</label>
+        <textarea id="profile-bio" class="form-control" rows="4" formControlName="bio"></textarea>
+        @if (fieldError('bio'); as error) {
+          <small class="form-error">{{ error }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+          <label for="profile-image">{{ isCreating() ? 'الصورة الشخصية' : 'تغيير الصورة (اختياري)' }}</label>
+          <input
+            id="profile-image"
+            type="file"
+            class="form-control"
+            accept="image/png,image/jpeg,image/gif"
+            (change)="onImageSelected($event)"
+          />
+          <small class="profile-form__hint">PNG أو JPG أو GIF، بحد أقصى 2 ميغابايت.</small>
+          @if (imageError(); as error) {
+            <small class="form-error">{{ error }}</small>
+          }
+        </div>
+
+      <div class="profile-form__actions">
+        @if (!isCreating()) {
+          <button type="button" class="btn" [disabled]="saving()" (click)="cancelEditing()">إلغاء</button>
+        }
+        <button type="submit" class="btn btn--primary" [disabled]="saving()">
+          {{ saving() ? 'جارٍ الحفظ...' : isCreating() ? 'إنشاء الملف الشخصي' : 'حفظ التعديلات' }}
+        </button>
+      </div>
+    </form>
+  } @else {
+    @if (profile(); as profile) {
+      <div class="card profile-card">
+        <div class="profile-card__header">
+          @if (avatarUrl(); as url) {
+            <img class="avatar" [src]="url" alt="الصورة الشخصية" (error)="onAvatarError()" />
+          } @else {
+            <div class="avatar avatar--placeholder" aria-hidden="true">{{ avatarInitial() }}</div>
+          }
+
+          <div>
+            <h2 class="profile-card__name">{{ user()?.name }}</h2>
+            <p class="profile-card__email" dir="ltr">{{ user()?.email }}</p>
+          </div>
+        </div>
+
+        <dl class="details">
+          <div class="details__row">
+            <dt>رقم الهاتف</dt>
+            <dd dir="ltr">{{ profile.phone }}</dd>
+          </div>
+          <div class="details__row">
+            <dt>العنوان</dt>
+            <dd>{{ profile.address || 'غير محدد' }}</dd>
+          </div>
+          <div class="details__row">
+            <dt>تاريخ الميلاد</dt>
+            <dd>{{ dateOfBirth() || 'غير محدد' }}</dd>
+          </div>
+          <div class="details__row">
+            <dt>نبذة</dt>
+            <dd>{{ profile.bio || 'غير محددة' }}</dd>
+          </div>
+        </dl>
+      </div>
+    }
+  }
+</section>

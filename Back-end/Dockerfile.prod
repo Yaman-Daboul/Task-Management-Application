@@ -1,0 +1,62 @@
+# Production image for the Laravel API (PHP 8.3 + Apache).
+# Build:  docker build -f Dockerfile.prod -t task-management-backend .
+# (normally built by docker-compose.prod.yml)
+FROM php:8.3-apache
+
+# ---------- System packages and PHP extensions ----------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl \
+        git \
+        unzip \
+        libpng-dev \
+        libjpeg-dev \
+        libfreetype6-dev \
+        libonig-dev \
+        libzip-dev \
+    && docker-php-ext-configure gd --with-jpeg --with-freetype \
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip opcache \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# ---------- PHP settings (production) ----------
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+RUN { \
+        echo 'upload_max_filesize=5M'; \
+        echo 'post_max_size=8M'; \
+        echo 'expose_php=Off'; \
+        echo 'opcache.enable=1'; \
+        echo 'opcache.validate_timestamps=0'; \
+        echo 'opcache.memory_consumption=128'; \
+    } > "$PHP_INI_DIR/conf.d/zz-app.ini"
+
+# ---------- Apache: serve Laravel's public/ folder ----------
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+    && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
+    && echo 'ServerName localhost' > /etc/apache2/conf-available/servername.conf \
+    && a2enconf servername \
+    && a2enmod rewrite headers
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+# ---------- Dependencies (cached layer: only re-runs when composer files change) ----------
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --no-scripts --no-autoloader
+
+# ---------- Application code ----------
+COPY . .
+RUN composer dump-autoload --no-dev --optimize --no-scripts \
+    && mkdir -p storage/app/public storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+# ---------- Entrypoint ----------
+COPY docker/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+# Strip Windows line endings (CRLF) in case the file was edited on Windows.
+RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh && chmod +x /usr/local/bin/docker-entrypoint.sh
+
+EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 CMD curl -fsS http://localhost/up || exit 1
+
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["apache2-foreground"]

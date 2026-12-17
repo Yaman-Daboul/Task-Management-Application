@@ -1,0 +1,627 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "Task manager API",
+    "collectionId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+    "dateExported": "2026-12-17T09:00:00.000Z",
+    "version": "1.4",
+    "folders": [
+        {
+            "_id": "cce41b8c-bed3-41d6-8483-b82f29a776e3",
+            "name": "Users",
+            "containerId": "",
+            "created": "2026-11-09T03:30:04.073Z",
+            "sortNum": 7500
+        },
+        {
+            "_id": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Tasks",
+            "containerId": "",
+            "created": "2026-11-08T07:24:06.307Z",
+            "sortNum": 15000
+        },
+        {
+            "_id": "5b1f6a42-9c3e-4d57-8a10-2e7d4c9b6f31",
+            "name": "Favorites",
+            "containerId": "",
+            "created": "2026-12-17T09:00:00.000Z",
+            "sortNum": 17500
+        },
+        {
+            "_id": "0fae4692-2a98-4684-bff4-ae9d1cdcf706",
+            "name": "Profiles",
+            "containerId": "",
+            "created": "2026-11-08T07:24:45.954Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "20982c1c-38a8-4304-8fbd-303b24a0eb2b",
+            "name": "Categories",
+            "containerId": "",
+            "created": "2026-11-09T05:25:10.563Z",
+            "sortNum": 40000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "135659ab-ab63-4ef0-b6ba-759fd7d88172",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "cce41b8c-bed3-41d6-8483-b82f29a776e3",
+            "name": "Register",
+            "url": "{{baseUrl}}/register",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-11-09T06:31:53.427Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"jomana\",",
+                    "  \"email\": \"jomana@gmail.com\",",
+                    "  \"password\": \"jomana2002\",",
+                    "  \"password_confirmation\": \"jomana2002\"",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "e9624aaa-0c2a-4448-8f12-bd518dc3c39e",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "cce41b8c-bed3-41d6-8483-b82f29a776e3",
+            "name": "Login (saves token)",
+            "url": "{{baseUrl}}/login",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-11-09T06:32:00.637Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"email\": \"jomana@gmail.com\",",
+                    "  \"password\": \"jomana2002\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                { "type": "set-env-var", "custom": "json.token", "action": "setto", "value": "{{token}}" },
+                { "type": "set-env-var", "custom": "json.user.id", "action": "setto", "value": "{{userId}}" }
+            ]
+        },
+        {
+            "_id": "961eccf0-b2b7-484f-9227-923871b7aec3",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "cce41b8c-bed3-41d6-8483-b82f29a776e3",
+            "name": "Logout",
+            "url": "{{baseUrl}}/logout",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-11-09T06:32:10.523Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "8d179289-6e51-4946-a973-b8a71996678a",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "cce41b8c-bed3-41d6-8483-b82f29a776e3",
+            "name": "Current User (Show)",
+            "url": "{{baseUrl}}/user",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-11-09T07:35:39.251Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "3c0a7e11-52d4-4e0b-9a36-7b1f0d2a8c45",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "cce41b8c-bed3-41d6-8483-b82f29a776e3",
+            "name": "Get All Users (Admin)",
+            "url": "{{baseUrl}}/allusers",
+            "method": "GET",
+            "sortNum": 50000,
+            "created": "2026-12-17T09:00:00.000Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "1136f115-beea-4e7d-9138-2a800cfb688d",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "cce41b8c-bed3-41d6-8483-b82f29a776e3",
+            "name": "Get Profile User (self or admin)",
+            "url": "{{baseUrl}}/user/{{userId}}/profile",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-11-09T03:30:34.608Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "ba11079a-8c14-4228-92bb-7d28f106f9a3",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "cce41b8c-bed3-41d6-8483-b82f29a776e3",
+            "name": "Get Tasks User (self or admin)",
+            "url": "{{baseUrl}}/user/{{userId}}/tasks",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2026-11-09T03:30:24.746Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "5a38cefc-c9ae-40a7-8226-0d1761332abc",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Get Tasks",
+            "url": "{{baseUrl}}/tasks",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-11-11T08:22:55.411Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "7582aaea-db22-434a-ac3a-0516c85ec6d5",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Create (saves taskId)",
+            "url": "{{baseUrl}}/tasks",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-11-08T07:24:20.097Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"Reading\",",
+                    "  \"description\": \"Book\",",
+                    "  \"priority\": \"medium\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": { "type": "bearer", "bearer": "{{token}}" },
+            "tests": [
+                { "type": "set-env-var", "custom": "json.task.id", "action": "setto", "value": "{{taskId}}" }
+            ]
+        },
+        {
+            "_id": "e1966822-5582-4e7f-adfe-0815b0b8a17f",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Show",
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-11-08T08:53:22.642Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "2321cfb7-20ac-414f-8810-f028467c8818",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Update",
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "method": "PUT",
+            "sortNum": 40000,
+            "created": "2026-11-08T08:53:08.885Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"title\": \"Playing\",",
+                    "  \"description\": \"Football\",",
+                    "  \"priority\": \"high\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "292bf490-53ec-468e-baa5-22f39887fa3d",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Delete",
+            "url": "{{baseUrl}}/tasks/{{taskId}}",
+            "method": "DELETE",
+            "sortNum": 50000,
+            "created": "2026-11-08T08:53:46.319Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "d0412d05-977e-4bf4-97fb-32d81d9a20e1",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Get Tasks Ordered",
+            "url": "{{baseUrl}}/tasks/ordered?direction=asc",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-11-12T11:15:06.679Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "params": [
+                { "name": "direction", "value": "asc", "isPath": false }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "e584886c-0395-4748-b6c7-3e1c60cf312f",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Get Tasks All (Admin)",
+            "url": "{{baseUrl}}/tasks/all",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2026-11-12T09:11:41.453Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "69f61ee3-b441-4bad-984b-d6dfc821428e",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Get Task Owner",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/user",
+            "method": "GET",
+            "sortNum": 80000,
+            "created": "2026-11-09T03:46:27.536Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "d9fe22f6-574f-4db0-91ae-ed1e1022c160",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Get Task Categories",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/categories",
+            "method": "GET",
+            "sortNum": 90000,
+            "created": "2026-11-09T05:09:06.419Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "b24694b2-d457-4a20-a308-7bf0ecc280fb",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Add Category To Task",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/categories",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2026-11-09T04:46:38.150Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"category_id\": {{categoryId}}",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "8e2d4b7a-1f63-4c95-b0a8-d35e91c7f402",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "d1627dfa-a822-49f5-840a-8cd66c2c797f",
+            "name": "Remove Category From Task",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/categories/{{categoryId}}",
+            "method": "DELETE",
+            "sortNum": 110000,
+            "created": "2026-12-17T09:00:00.000Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "e933ef95-f895-4787-bbf1-00afdbefd0be",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "5b1f6a42-9c3e-4d57-8a10-2e7d4c9b6f31",
+            "name": "Add Task To Favorites",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/favorite",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-11-13T07:30:03.051Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "9ac84161-4664-40bb-9ed6-bb1b6f253c85",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "5b1f6a42-9c3e-4d57-8a10-2e7d4c9b6f31",
+            "name": "Remove Task From Favorites",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/favorite",
+            "method": "DELETE",
+            "sortNum": 20000,
+            "created": "2026-11-13T07:39:07.079Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "f8999a6d-a782-475a-8ba2-4516db794a59",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "5b1f6a42-9c3e-4d57-8a10-2e7d4c9b6f31",
+            "name": "Get Favorite Tasks",
+            "url": "{{baseUrl}}/tasks/favorites",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-11-13T07:46:14.369Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "4d7b9c20-8a15-4e63-9f0b-6c2e1a3d5b78",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "20982c1c-38a8-4304-8fbd-303b24a0eb2b",
+            "name": "Get Categories",
+            "url": "{{baseUrl}}/categories",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-17T09:00:00.000Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "a1c93e57-2b84-4d06-8f7a-5e0d6b4c9231",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "20982c1c-38a8-4304-8fbd-303b24a0eb2b",
+            "name": "Create Category (saves categoryId)",
+            "url": "{{baseUrl}}/categories",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-17T09:00:00.000Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Work\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": { "type": "bearer", "bearer": "{{token}}" },
+            "tests": [
+                { "type": "set-env-var", "custom": "json.id", "action": "setto", "value": "{{categoryId}}" }
+            ]
+        },
+        {
+            "_id": "6f0b2d84-3c91-4a7e-b5d8-91e4a7c03f26",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "20982c1c-38a8-4304-8fbd-303b24a0eb2b",
+            "name": "Show Category",
+            "url": "{{baseUrl}}/categories/{{categoryId}}",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2026-12-17T09:00:00.000Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "c8e15a39-7d02-4b6f-a193-0f5b2e8d7c64",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "20982c1c-38a8-4304-8fbd-303b24a0eb2b",
+            "name": "Update Category (Admin)",
+            "url": "{{baseUrl}}/categories/{{categoryId}}",
+            "method": "PUT",
+            "sortNum": 40000,
+            "created": "2026-12-17T09:00:00.000Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"name\": \"Renamed category\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "2e9a6c14-b073-45d8-8c1f-7a3d0b5e9f82",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "20982c1c-38a8-4304-8fbd-303b24a0eb2b",
+            "name": "Delete Category (Admin)",
+            "url": "{{baseUrl}}/categories/{{categoryId}}",
+            "method": "DELETE",
+            "sortNum": 50000,
+            "created": "2026-12-17T09:00:00.000Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "fa4344c4-c66e-4bed-8637-e2e02d1cf03b",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "20982c1c-38a8-4304-8fbd-303b24a0eb2b",
+            "name": "Get Category Tasks (my tasks only)",
+            "url": "{{baseUrl}}/categories/{{categoryId}}/tasks",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2026-11-09T05:25:26.869Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "edba269a-1169-4d7b-90e2-9fadb064d2bd",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "0fae4692-2a98-4684-bff4-ae9d1cdcf706",
+            "name": "Create (form-data, image required)",
+            "url": "{{baseUrl}}/profile",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-11-08T09:01:42.279Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "formdata",
+                "raw": "",
+                "form": [
+                    { "name": "phone", "value": "+963111145299" },
+                    { "name": "address", "value": "Aleppo, Syria" },
+                    { "name": "date_of_birth", "value": "1995-05-20" },
+                    { "name": "bio", "value": "Full-Stack Web Developer" }
+                ],
+                "files": [
+                    { "name": "image", "value": "C:\\Users\\Yamanda\\Pictures\\avatar.jpg" }
+                ]
+            },
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "956256b2-d6d5-4206-a55f-e00cd911692f",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "0fae4692-2a98-4684-bff4-ae9d1cdcf706",
+            "name": "Show",
+            "url": "{{baseUrl}}/profile/{{userId}}",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2026-11-08T09:00:32.078Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "73643f09-4490-47d2-8bb1-beef24175f47",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "0fae4692-2a98-4684-bff4-ae9d1cdcf706",
+            "name": "Update (null clears optional fields)",
+            "url": "{{baseUrl}}/profile/{{userId}}",
+            "method": "PUT",
+            "sortNum": 30000,
+            "created": "2026-11-08T09:00:15.700Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"phone\": \"+963442587966\",",
+                    "  \"address\": null,",
+                    "  \"date_of_birth\": \"1995-05-20\",",
+                    "  \"bio\": \"Back-End Web Developer\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        },
+        {
+            "_id": "b5d03f68-9e47-4a12-8c6b-2a1e7f9d4053",
+            "colId": "e855e9bf-4de2-4928-84ab-c0be4c14b6d9",
+            "containerId": "0fae4692-2a98-4684-bff4-ae9d1cdcf706",
+            "name": "Update Image (form-data)",
+            "url": "{{baseUrl}}/profile/image",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-17T09:00:00.000Z",
+            "modified": "2026-12-17T09:00:00.000Z",
+            "headers": [
+                { "name": "Accept", "value": "application/json" }
+            ],
+            "body": {
+                "type": "formdata",
+                "raw": "",
+                "form": [],
+                "files": [
+                    { "name": "image", "value": "C:\\Users\\Yamanda\\Pictures\\avatar2.jpg" }
+                ]
+            },
+            "auth": { "type": "bearer", "bearer": "{{token}}" }
+        }
+    ],
+    "ref": "Gy5f4H4VxOnQLHq1rcagIYSN-C2wfKiAbN5K6c_s7onQt4gF1JCMRD83rQDSDsvXNGRmAaPCd_tz7cxLhPhiyg"
+}

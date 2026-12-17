@@ -1,0 +1,135 @@
+:host {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.sidebar {
+  position: sticky;
+  top: var(--navbar-height);
+  width: var(--sidebar-width);
+  height: calc(100vh - var(--navbar-height));
+  padding: 0.75rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-inline-end: 1px solid var(--color-border);
+  transition:
+    width var(--transition),
+    transform var(--transition),
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.nav-list,
+.nav-sublist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-sublist {
+  margin-block: 0.25rem;
+  margin-inline-start: 1.6rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 2px solid var(--color-border);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: start;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+
+  &:hover {
+    color: var(--color-text);
+    background: var(--color-surface-alt);
+  }
+}
+
+.nav-link--active {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+
+  &:hover {
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+}
+
+.nav-link--child {
+  padding-block: 0.5rem;
+  font-weight: 500;
+}
+
+.nav-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-chevron {
+  --icon-size: 1rem;
+  transition: transform var(--transition);
+}
+
+.nav-chevron--open {
+  transform: rotate(180deg);
+}
+
+/* ---------- سطح المكتب: الطي إلى شريط أيقونات ---------- */
+@media (min-width: 901px) {
+  .sidebar--collapsed {
+    width: var(--sidebar-width-collapsed);
+
+    .nav-label,
+    .nav-chevron,
+    .nav-sublist {
+      display: none;
+    }
+
+    .nav-link {
+      justify-content: center;
+    }
+  }
+}
+
+/* ---------- الجوال: قائمة منبثقة فوق المحتوى ---------- */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    inset-inline-start: 0;
+    z-index: 50;
+    width: min(280px, 85vw);
+    box-shadow: var(--shadow-md);
+    transform: translateX(-100%);
+  }
+
+  :host-context([dir='rtl']) .sidebar {
+    transform: translateX(100%);
+  }
+
+  /* !important لأن قاعدة :host-context أعلاه أكثر تحديداً */
+  .sidebar.sidebar--open {
+    transform: none !important;
+  }
+}

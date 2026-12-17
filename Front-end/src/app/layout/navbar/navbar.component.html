@@ -1,0 +1,29 @@
+<header class="navbar">
+  <button
+    type="button"
+    class="navbar__menu"
+    (click)="layout.toggleSidebar()"
+    aria-label="تبديل القائمة الجانبية"
+    [attr.aria-expanded]="layout.isMobile() ? layout.mobileOpen() : !layout.collapsed()"
+  >
+    <app-icon name="menu" />
+  </button>
+
+  <a class="navbar__brand" routerLink="/">
+    <span class="navbar__logo"><app-icon name="tasks" /></span>
+    <span class="navbar__title">مدير المهام</span>
+  </a>
+
+  <div class="navbar__spacer"></div>
+
+  <div class="navbar__actions">
+    <app-theme-toggle />
+    @if (auth.currentUser(); as user) {
+      <a class="navbar__user" routerLink="/profile" [attr.title]="user.email">
+        <app-icon name="user" />
+        <span class="navbar__user-name">{{ user.name }}</span>
+      </a>
+    }
+    <button type="button" class="navbar__logout" (click)="auth.logout()">تسجيل الخروج</button>
+  </div>
+</header>

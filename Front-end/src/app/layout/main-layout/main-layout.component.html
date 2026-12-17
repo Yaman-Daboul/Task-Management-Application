@@ -1,0 +1,13 @@
+<app-navbar />
+
+<div class="shell">
+  <app-sidebar />
+
+  @if (layout.mobileOpen()) {
+    <div class="shell__backdrop" (click)="layout.closeMobileSidebar()" aria-hidden="true"></div>
+  }
+
+  <main class="shell__content">
+    <router-outlet />
+  </main>
+</div>
